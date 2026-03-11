@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>Admin Dashboard - All Leave Requests</h2>
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for leave in leaves %}
+        <tr>
+            <td>{{ leave.student_roll_no }}</td>
+            <td>{{ leave.from_date }}</td>
+            <td>{{ leave.to_date }}</td>
+            <td>{{ leave.reason[:50] }}...</td>
+            <td>{{ leave.status }}</td>
+            <td>
+                {% if leave.status == 'Pending' %}
+                    <a href="{{ url_for('approve', leave_id=leave.id) }}" class="btn approve">Approve</a>
+                    <a href="{{ url_for('reject', leave_id=leave.id) }}" class="btn reject">Reject</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

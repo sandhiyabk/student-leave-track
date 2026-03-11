@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>Student Login</h2>
+    <form method="POST">
+        <input type="text" name="roll_no" placeholder="Roll No (STU001)" required>
+        <input type="password" name="password" placeholder="Password (123456)" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+{% endblock %}

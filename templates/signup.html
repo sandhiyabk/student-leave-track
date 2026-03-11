@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>Student Registration</h2>
+    <form method="POST">
+        <label for="roll_no">Roll Number:</label>
+        <input type="text" name="roll_no" id="roll_no" placeholder="Enter roll number" required>
+        
+        <label for="name">Full Name:</label>
+        <input type="text" name="name" id="name" placeholder="Enter your name" required>
+        
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" placeholder="Enter your email" required>
+        
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" placeholder="Enter password" required>
+        
+        <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+</div>
+{% endblock %}
+
